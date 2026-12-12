@@ -44,4 +44,5 @@ The original material will not always be available: some GPTs will be clones or 
 - [docs/my-github/](./docs/my-github/README.md) — full Copilot customization reference: instructions, skills, agents, hooks, MCP.
 - [docs/stack-2026/](./docs/stack-2026/README.md) — what the 2026 agent stack actually is: standards, deprecations, choices.
 - [docs/my-github-gpts/](./docs/my-github-gpts/README.md) — the stack for building the GPTs in this collection: skills, evals, packaging.
+- [docs/stack-github/](./docs/stack-github/README.md) — the GitHub agent stack: surfaces, customizations, review, automation, governance.
 - [docs/gpts/](./docs/gpts/README.md) — building GPTs: anatomy, instructions, knowledge, capabilities, actions, lifecycle, curation.
