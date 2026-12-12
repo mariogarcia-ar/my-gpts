@@ -42,4 +42,5 @@ The original material will not always be available: some GPTs will be clones or 
 
 - [docs/my-github-min/](./docs/my-github-min/README.md) — minimal Copilot setup: three files, one page.
 - [docs/my-github/](./docs/my-github/README.md) — full Copilot customization reference: instructions, skills, agents, hooks, MCP.
+- [docs/stack-2026/](./docs/stack-2026/README.md) — what the 2026 agent stack actually is: standards, deprecations, choices.
 - [docs/gpts/](./docs/gpts/README.md) — building GPTs: anatomy, instructions, knowledge, capabilities, actions, lifecycle, curation.

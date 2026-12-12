@@ -50,3 +50,5 @@ A GPT is not a long prompt. It is a bundle of six pieces, each with a distinct j
 ## What this means for the collection
 
 The collection keeps its value as **material: instructions and knowledge**, because that is the only part that survives the product's retirement. What does not survive: actions, the chosen model, and sharing configuration. See [06-lifecycle.md](./06-lifecycle.md#what-the-migration-carries-over).
+
+For where skills and plugins fit in the wider 2026 stack, see [../stack-2026/](../stack-2026/README.md).
