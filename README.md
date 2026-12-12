@@ -55,8 +55,9 @@ so it is a file, not a memory.
 - Next: run the evals.
 ```
 
-Creating, importing, and promoting append their own entry. `validate.py` warns
-when the journal is missing or older than the files it describes.
+Creating, importing, and promoting append their own entry. `validate.py` fails
+when the journal is missing and warns when it is older than the files it
+describes.
 
 ## Structure
 
