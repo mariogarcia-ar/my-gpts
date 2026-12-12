@@ -78,7 +78,7 @@ on: schedule
 permissions: read-only
 safe-outputs: [pull_request]
 ---
-For every skill under gpts/*/ with an evals/evals.json,
+For every skill under gpts/stable/*/ with an evals/evals.json,
 run its evals and open a pull request only if a case that
 previously passed now fails. Do not modify skill instructions.
 ```

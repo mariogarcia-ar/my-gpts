@@ -75,6 +75,8 @@ Include indirect phrasing ("my boss hated this intro, help"), casual register, t
 
 ## Exit criteria
 
+A state change is a folder move under `gpts/`: `draft/` → `beta/` → `stable/`. The table is the only criterion; there is no state field to edit.
+
 | State | You leave it when |
 |---|---|
 | `draft` → `beta` | `SKILL.md` + at least 3 evals exist, the skill appears in `/`, and it runs without errors |

@@ -6,21 +6,26 @@ A curated collection of GPTs for different scenarios, with their material and in
 
 Each GPT moves through three states, which keeps refactoring incremental:
 
-| State | Meaning |
-|---|---|
-| `draft` | Concept noted down, material incomplete |
-| `beta` | Working prompt in use, still changing |
-| `stable` | Curated and validated: ready to reuse |
+| State | Folder | Meaning |
+|---|---|---|
+| `draft` | `gpts/draft/` | Concept noted down, material incomplete |
+| `beta` | `gpts/beta/` | Working prompt in use, still changing |
+| `stable` | `gpts/stable/` | Curated and validated: ready to reuse |
+
+The folder is the state: promoting a GPT is a `git mv` to the next folder.
 
 ## Structure
 
 ```
 gpts/
-└── <gpt-name>/
-    ├── README.md      # What it does, state, debugging notes
-    ├── instructions.md
-    ├── knowledge/
-    └── tests.md
+├── draft/
+│   └── <gpt-name>/
+│       ├── README.md      # What it does, origins, debugging notes
+│       ├── instructions.md
+│       ├── knowledge/
+│       └── tests.md
+├── beta/
+└── stable/
 docs/gpts/             # Build and curation guide
 ```
 

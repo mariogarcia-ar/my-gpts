@@ -33,12 +33,12 @@ Only two component types are portable: **skills** and **MCP servers**. Agents an
 
 ## Build step
 
-The authored layout (`gpts/<name>/SKILL.md`) and the packaged layout (`skills/<name>/SKILL.md`) differ only by nesting. Make that mechanical instead of maintaining two copies:
+The authored layout (`gpts/<state>/<name>/SKILL.md`) and the packaged layout (`skills/<name>/SKILL.md`) differ only by nesting. Make that mechanical instead of maintaining two copies:
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-for src in gpts/*/; do
+for src in gpts/*/*/; do
   name=$(basename "$src")
   out="dist/$name"
   rm -rf "$out"

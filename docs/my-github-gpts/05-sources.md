@@ -28,7 +28,7 @@ Four Tavily searches on collections, GPT→skill conversion, eval tooling, and C
 ## What is not asserted
 
 - **No character or token limit is claimed for `SKILL.md` beyond the format's own advice.** "Under 500 lines / 5,000 tokens" is guidance from the format authors, not enforcement.
-- **No claim that a client reads `gpts/<name>` directly.** It does not; that is why [01-layout](./01-layout.md) gives explicit bridging options.
+- **No claim that a client reads `gpts/<state>/<name>` directly.** It does not; that is why [01-layout](./01-layout.md) gives explicit bridging options.
 - **Eval tooling is described generically.** `skill-creator` and similar helpers exist and change often; the JSON shape is the stable part.
 - **Marketplace support in VS Code is experimental** and may change or disappear. The plugin folder format is the durable artifact.
 

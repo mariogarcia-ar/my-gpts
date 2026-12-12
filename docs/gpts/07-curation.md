@@ -1,8 +1,12 @@
 # Curation: from idea to stable
 
-Applies the three states defined in the [repo README](../../README.md#workflow): `draft` → `beta` → `stable`.
+Applies the three states defined in the [repo README](../../README.md#workflow): `draft` → `beta` → `stable`, one folder per state under `gpts/`.
 
-The criterion is not "looks good to me": each state has a verifiable exit.
+The criterion is not "looks good to me": each state has a verifiable exit. A state change is a folder move, not an edit:
+
+```bash
+git mv gpts/draft/<name> gpts/beta/<name>
+```
 
 ## Exit criteria
 
@@ -30,13 +34,15 @@ Run the whole suite on every version. If you cannot compare before and after, it
 ## What to store per GPT
 
 ```
-gpts/<name>/
-├── README.md        # purpose, state, scope, what it does not do
+gpts/<state>/<name>/
+├── README.md        # purpose, scope, what it does not do
 ├── instructions.md  # exact text of the instructions field
 ├── knowledge/       # the files exactly as uploaded
 ├── tests.md         # prompt suite + expected result
 └── actions/         # OpenAPI schema + auth notes, if any
 ```
+
+The folder is the state (`draft`, `beta`, or `stable`); do not duplicate it in the README.
 
 `instructions.md` must be copy-pasteable as is: if it has been reformatted or annotated, it stops working as a source.
 
@@ -75,3 +81,4 @@ Discarding is also curating. A GPT that only adds ceremony on top of plain ChatG
 - [ ] 10-prompt suite passes completely and is saved.
 - [ ] Scope and out-of-scope cases are documented.
 - [ ] Version history records the reason for each change.
+- [ ] The GPT lives in `gpts/stable/<name>/`; no copy is left in `draft/` or `beta/`.

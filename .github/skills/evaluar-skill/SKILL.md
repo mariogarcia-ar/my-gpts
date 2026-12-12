@@ -1,6 +1,6 @@
 ---
 name: evaluar-skill
-description: Ejecuta los casos de tests.md de un GPT en gpts/ y registra el resultado. Usar al modificar instrucciones o antes de promover a stable.
+description: Ejecuta los casos de tests.md de un GPT en gpts/<estado>/<nombre>/ y registra el resultado. Usar al modificar instrucciones o antes de promover a stable.
 ---
 1. Leé `instructions.md`, `knowledge/` y `tests.md` del GPT.
 2. Ejecutá cada caso sin mirar el resultado esperado hasta tener la respuesta.

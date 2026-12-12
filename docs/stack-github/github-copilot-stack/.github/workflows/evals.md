@@ -14,7 +14,7 @@ safe-outputs:
 ---
 # Evals semanales
 
-Para cada GPT en `gpts/*/` cuyo README diga `stable`, seguí
+Para cada GPT en `gpts/stable/*/`, seguí
 `.github/skills/evaluar-skill/SKILL.md`.
 
 `results.md` es la línea base. Abrí un pull request solo si un caso que
