@@ -1,4 +1,4 @@
-"""Bloquea comandos destructivos. Es un guardrail, no un límite de seguridad."""
+"""Blocks destructive commands. It is a guardrail, not a security boundary."""
 import json
 import re
 import sys
@@ -22,5 +22,5 @@ command = str(args.get("command", "")) if isinstance(args, dict) else ""
 if any(re.search(p, command, re.IGNORECASE) for p in BLOCKED):
     print(json.dumps({
         "permissionDecision": "deny",
-        "permissionDecisionReason": "Comando destructivo bloqueado por guardrails",
+        "permissionDecisionReason": "Destructive command blocked by guardrails",
     }))

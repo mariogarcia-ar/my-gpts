@@ -16,8 +16,8 @@ A state change without evidence is a mood. This page is how `draft` → `beta` �
     },
     {
       "id": 2,
-      "prompt": "revisá este post, que sea más directo",
-      "expected_output": "Same behavior under a casual prompt in another language.",
+      "prompt": "review this post, make it more direct",
+      "expected_output": "Same behavior under a casual, terse prompt.",
       "files": ["evals/files/post.md"]
     }
   ]

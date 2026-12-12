@@ -1,8 +1,8 @@
 ---
 applyTo: "gpts/**"
 ---
-- El README dice qué hace el GPT, sus orígenes y notas de depuración.
-- El estado es la carpeta que lo contiene (`draft`, `beta`, `stable`); no lo dupliques en el README.
-- `instructions.md` cubre un solo propósito y dice cuándo usarlo.
-- El material de referencia va en `knowledge/`, no dentro de las instrucciones.
-- Cada caso de `tests.md` tiene entrada y resultado esperado, y es independiente.
+- The README says what the GPT does, its origins, and debugging notes.
+- The state is the folder that contains it (`draft`, `beta`, `stable`); do not duplicate it in the README.
+- `instructions.md` covers a single purpose and says when to use it.
+- Reference material goes in `knowledge/`, not inside the instructions.
+- Every case in `tests.md` has an input and an expected result, and is independent.

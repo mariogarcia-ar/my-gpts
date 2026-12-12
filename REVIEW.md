@@ -1,7 +1,7 @@
-# Criterios de revisión
+# Review criteria
 
-- **High**: secreto expuesto, permisos ampliados, caso que antes pasaba y ahora falla, caso debilitado o borrado.
-- **Medium**: cambio de comportamiento sin caso en tests.md, material externo sin origen, descripción que no permite saber cuándo usar la skill, afirmación de plataforma sin fuente.
-- **Low**: redacción, formato, consistencia.
+- **High**: exposed secret, broadened permissions, a case that passed before and now fails, a weakened or deleted case.
+- **Medium**: behavior change without a case in tests.md, external material without an origin, a description that does not make clear when to use the skill, a platform claim without a source.
+- **Low**: wording, formatting, consistency.
 
-Indicar archivo, línea, problema y corrección sugerida. No comentar preferencias de estilo.
+Report the file, line, problem, and suggested fix. Do not comment on style preferences.

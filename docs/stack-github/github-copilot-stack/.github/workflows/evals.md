@@ -12,12 +12,12 @@ safe-outputs:
   create-pull-request:
     draft: true
 ---
-# Evals semanales
+# Weekly evals
 
-Para cada GPT en `gpts/stable/*/`, seguí
-`.github/skills/evaluar-skill/SKILL.md`.
+For every GPT under `gpts/stable/*/`, follow
+`.github/skills/evaluate-skill/SKILL.md`.
 
-`results.md` es la línea base. Abrí un pull request solo si un caso que
-pasaba ahora falla, documentándolo en `regresiones.md` del GPT.
-Si falta `results.md`, informalo en los logs.
-No modifiques instrucciones, casos ni `results.md`.
+`results.md` is the baseline. Open a pull request only if a case that used to
+pass now fails, documenting it in the GPT's `regressions.md`.
+If `results.md` is missing, report it in the logs.
+Do not modify instructions, cases, or `results.md`.

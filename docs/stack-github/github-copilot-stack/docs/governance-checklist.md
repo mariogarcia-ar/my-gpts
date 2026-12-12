@@ -1,10 +1,10 @@
-# Antes de habilitar agentes
+# Before enabling agents
 
-- [ ] El firewall permite solo las dependencias reales.
-- [ ] La protección de rama exige una aprobación humana.
-- [ ] No hay secretos en el repo; archivos tipo `.env` excluidos.
-- [ ] Políticas de code review, cloud agent y MCP definidas a propósito.
-- [ ] Content exclusion cubre archivos generados y vendorizados.
-- [ ] Hay presupuesto o límite de gasto.
-- [ ] Alguien es responsable de revisar los PR de agentes: <nombre>
-- [ ] Solo Enterprise: definir si aplica `strictPluginOnlyCustomization` (puede bloquear skills, agentes, hooks o MCP sueltos del repo).
+- [ ] The firewall allows only real dependencies.
+- [ ] Branch protection requires a human approval.
+- [ ] There are no secrets in the repo; `.env`-like files are excluded.
+- [ ] Code review, cloud agent, and MCP policies are defined deliberately.
+- [ ] Content exclusion covers generated and vendored files.
+- [ ] There is a budget or spending limit.
+- [ ] Someone is responsible for reviewing agent PRs: <name>
+- [ ] Enterprise only: decide whether `strictPluginOnlyCustomization` applies (it can block loose skills, agents, hooks, or MCP from the repo).

@@ -1,4 +1,4 @@
-"""Arma dist/my-gpts-kit desde las fuentes, sin mantener copias."""
+"""Builds dist/my-gpts-kit from the sources, without keeping copies."""
 import shutil
 from pathlib import Path
 
