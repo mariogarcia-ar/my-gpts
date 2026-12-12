@@ -99,3 +99,4 @@ The original material will not always be available: some GPTs will be clones or 
 - [docs/my-github-gpts/](./docs/my-github-gpts/README.md) — the stack for building the GPTs in this collection: skills, evals, packaging.
 - [docs/stack-github/](./docs/stack-github/README.md) — the GitHub agent stack: surfaces, customizations, review, automation, governance.
 - [docs/gpts/](./docs/gpts/README.md) — building GPTs: anatomy, instructions, knowledge, capabilities, actions, lifecycle, curation.
+- [docs/gpts-best/](./docs/gpts-best/README.md) — best GPTs by category: 51 categories, the ten most rated in each.
