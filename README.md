@@ -40,5 +40,6 @@ The original material will not always be available: some GPTs will be clones or 
 
 ## Documentation
 
+- [docs/my-github-min/](./docs/my-github-min/README.md) — minimal Copilot setup: three files, one page.
+- [docs/my-github/](./docs/my-github/README.md) — full Copilot customization reference: instructions, skills, agents, hooks, MCP.
 - [docs/gpts/](./docs/gpts/README.md) — building GPTs: anatomy, instructions, knowledge, capabilities, actions, lifecycle, curation.
-- [docs/my-github/](./docs/my-github/README.md) — customizing GitHub Copilot in VS Code: instructions, skills, agents, hooks, MCP.

@@ -1,5 +1,7 @@
 # GitHub Copilot customization for a VS Code project
 
+> Looking for the short version? Start with [../my-github-min/](../my-github-min/README.md). This page is the full reference.
+
 Copilot customization is not one file: it is a set of layers, each with a different trigger, scope, and reliability. The skill is picking the smallest layer that fixes a recurring problem.
 
 > Verified on 2026-12-12 against the VS Code and GitHub documentation. The biggest recent change: **the Local harness is deprecated (removal planned for February 2027)** and **prompt files only work there**. New reusable workflows are written as agent skills.
