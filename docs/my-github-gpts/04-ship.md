@@ -40,7 +40,7 @@ python scripts/build_plugin.py <name> --version 0.1.0   # one GPT -> dist/<name>
 python scripts/build_plugin.py                           # the skill kit -> dist/my-gpts-kit/
 ```
 
-It drops `evals/`, `tests.md`, `results.md`, and `README.md` from the package: tests are yours, not the installer's, and the client shows the skill's `description`. If the GPT has no `SKILL.md`, the script generates one from `instructions.md` plus the README's first paragraph and says so; it never edits the authored copy. See [../tools.md](../tools.md).
+It drops `evals/`, `tests.md`, `results.md`, `journal.md`, and `README.md` from the package: tests and decisions are yours, not the installer's, and the client shows the skill's `description`. If the GPT has no `SKILL.md`, the script generates one from `instructions.md` plus the README's first paragraph and says so; it never edits the authored copy. See [../tools.md](../tools.md).
 
 ## Using it locally
 

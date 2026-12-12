@@ -13,7 +13,7 @@ git mv gpts/draft/<name> gpts/beta/<name>
 | State | You leave it when |
 |---|---|
 | `draft` → `beta` | Instructions are written, a use case is declared, and the GPT runs in Preview without errors |
-| `beta` → `stable` | It passes the full test suite, there are no contradictions between pieces, and what it does NOT do is documented |
+| `beta` → `stable` | It passes the full test suite, there are no contradictions between pieces, what it does NOT do is documented, and the journal explains every change |
 | `stable` → `draft` | A model or product change breaks suite cases (regression) |
 
 A `beta` GPT can be used daily. `stable` means it is no longer touched without a reason.
@@ -39,6 +39,8 @@ gpts/<state>/<name>/
 ├── instructions.md  # exact text of the instructions field
 ├── knowledge/       # the files exactly as uploaded
 ├── tests.md         # prompt suite + expected result
+├── results.md       # last run, written by run_evals.py
+├── journal.md       # what changed, why, and what is still missing
 └── actions/         # OpenAPI schema + auth notes, if any
 ```
 
@@ -48,18 +50,32 @@ The folder is the state (`draft`, `beta`, or `stable`); do not duplicate it in t
 
 > **Target layout (2026).** The product these files were designed for no longer exists. The same content now ships as a skill: `SKILL.md` instead of `instructions.md`, `references/` instead of `knowledge/`, `evals/evals.json` instead of `tests.md`. See [../my-github-gpts/01-layout.md](../my-github-gpts/01-layout.md). Keep the existing folders if the GPT has not been migrated yet.
 
-## Versioning
+## Journal
 
-Keep a minimal history in the GPT's README:
+The README says what the GPT is; `journal.md` says how it got there. It holds a
+living `Pending` checklist and an append-only `Log`, newest last:
 
 ```md
-## Versions
-- v1 — initial version
-- v2 — moved the price table to knowledge; edge case 2 now passes
-- v3 — replaced "friendly tone" with concrete format rules
+## Pending
+
+- [ ] Judge the manual cases.
+
+## Log
+
+### 2026-12-12 13:40 · note
+
+- Did: replaced the scaffold with real instructions and three cases.
+- Why: the GPT needed a first version.
+- Evidence: tests.md
+- Next: run the evals.
 ```
 
-A new version requires a reason tied to a suite failure. "Improving the prompt" with no reproduced failure is a blind change.
+Two rules keep it useful:
+
+1. **A new version requires a reason tied to a suite failure.** "Improving the prompt" with no reproduced failure is a blind change; the journal is where the failure gets named.
+2. **Append, do not rewrite.** Correct a wrong entry with a new one, so the trail of decisions survives.
+
+Creating, importing, and promoting log themselves. `validate.py` fails when the journal is missing and warns when an instruction or case changed after the last entry.
 
 ## Signals it is time to drop it
 
@@ -80,5 +96,5 @@ Discarding is also curating. A GPT that only adds ceremony on top of plain ChatG
 - [ ] Actions described as "what it does", not "when to use me".
 - [ ] 10-prompt suite passes completely and is saved.
 - [ ] Scope and out-of-scope cases are documented.
-- [ ] Version history records the reason for each change.
+- [ ] `journal.md` explains every change and lists what is still missing.
 - [ ] The GPT lives in `gpts/stable/<name>/`; no copy is left in `draft/` or `beta/`.

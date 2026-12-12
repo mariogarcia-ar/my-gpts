@@ -156,6 +156,16 @@ def main(argv=None) -> int:
     if not written:
         print("nothing imported: every target already had content", file=sys.stderr)
         return 1
+
+    gptlib.append_journal(
+        folder,
+        "imported material",
+        [
+            ("Did", f"imported {len(written)} file(s) from `{args.origin or gptlib.relative(args.source)}`."),
+            ("Why", "brought existing material into the collection."),
+            ("Next", "complete the license and the cases, then run scripts/validate.py."),
+        ],
+    )
     print(f"{len(written)} file(s) written; nothing was deleted")
     print("next: complete the license and the cases, then run scripts/validate.py")
     return 0

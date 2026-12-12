@@ -258,3 +258,123 @@ def one_line(text: str, limit: int = 120) -> str:
     if len(flat) > limit:
         flat = flat[: limit - 1] + "..."
     return flat.replace("|", "\\|")
+
+
+JOURNAL = "journal.md"
+
+JOURNAL_HEADER = """# Journal
+
+Chronological record: what changed, why, and what is still missing.
+Newest entries last. Append with `scripts/journal.py`; do not rewrite history.
+
+## Pending
+
+## Log
+"""
+
+_MOVE_RE = re.compile(r"·\s*promoted\s+(\w+)\s*->\s*(\w+)")
+
+
+def journal_path(gpt: Path) -> Path:
+    return gpt / JOURNAL
+
+
+def stamp() -> str:
+    return now().strftime("%Y-%m-%d %H:%M")
+
+
+def _split_sections(lines):
+    """Return (pending_start, pending_end) indexes for the Pending section."""
+    try:
+        start = lines.index("## Pending")
+    except ValueError:
+        return None, None
+    end = start + 1
+    while end < len(lines) and not lines[end].startswith("## "):
+        end += 1
+    while end > start + 1 and not lines[end - 1].strip():
+        end -= 1
+    return start, end
+
+
+def append_journal(gpt: Path, title: str, fields=()) -> Path:
+    path = journal_path(gpt)
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(JOURNAL_HEADER, encoding="utf-8")
+    entry = [f"### {stamp()} · {title}", ""]
+    for label, value in fields:
+        if value:
+            entry.append(f"- {label}: {value}")
+    text = path.read_text(encoding="utf-8").rstrip("\n")
+    path.write_text(text + "\n\n" + "\n".join(entry) + "\n", encoding="utf-8")
+    return path
+
+
+def pending_items(gpt: Path):
+    path = journal_path(gpt)
+    if not path.is_file():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start, end = _split_sections(lines)
+    if start is None:
+        return []
+    items = []
+    for line in lines[start + 1 : end]:
+        match = re.match(r"^\s*-\s*\[ \]\s*(.+)$", line)
+        if match:
+            items.append(match.group(1).strip())
+    return items
+
+
+def add_pending(gpt: Path, text: str) -> str:
+    path = journal_path(gpt)
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(JOURNAL_HEADER, encoding="utf-8")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    marker = f"- [ ] {text}"
+    if marker in lines:
+        return "exists"
+    start, end = _split_sections(lines)
+    if start is None:
+        lines += ["", "## Pending", "", "## Log"]
+        start, end = _split_sections(lines)
+    if end == start + 1:
+        lines[start + 1 : start + 1] = ["", marker]
+    else:
+        lines.insert(end, marker)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "added"
+
+
+def mark_pending_done(gpt: Path, text: str):
+    path = journal_path(gpt)
+    if not path.is_file():
+        raise GptError(f"{relative(gpt)} has no {JOURNAL}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start, end = _split_sections(lines)
+    if start is None:
+        return None
+    matches = [
+        i
+        for i in range(start + 1, end)
+        if lines[i].strip().startswith("- [ ] ") and text.casefold() in lines[i].casefold()
+    ]
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise GptError(f"'{text}' matches {len(matches)} pending items; be more specific")
+    index = matches[0]
+    lines[index] = lines[index].replace("- [ ]", "- [x]", 1)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return lines[index].strip()
+
+
+def last_promotion_state(gpt: Path):
+    path = journal_path(gpt)
+    if not path.is_file():
+        return None
+    moves = _MOVE_RE.findall(path.read_text(encoding="utf-8"))
+    return moves[-1][1] if moves else None
+

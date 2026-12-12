@@ -28,7 +28,8 @@ Your [README](../../README.md) already has the right shape. Only the names chang
 | `knowledge/` | `references/` | Loaded on demand, not up front |
 | `tests.md` | `evals/evals.json` | Machine-runnable, same content |
 | states `draft`/`beta`/`stable` | same, with exit criteria | See [03-evals.md](./03-evals.md) |
-| `README.md` per GPT | same | Scope, what it does **not** do, changelog |
+| `README.md` per GPT | same | Scope, what it does **not** do, origins |
+| `journal.md` | same | What changed, why, and what is still missing |
 
 ## The loop
 

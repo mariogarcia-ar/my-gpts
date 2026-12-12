@@ -77,6 +77,22 @@ def main(argv=None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
+    evidence = ""
+    results = destination / "results.md"
+    if results.is_file():
+        summary = SUMMARY_RE.search(results.read_text(encoding="utf-8", errors="replace"))
+        if summary:
+            evidence = "results.md — " + summary.group(0).lstrip("- ").strip()
+    gptlib.append_journal(
+        destination,
+        f"promoted {state} -> {target}",
+        [
+            ("Did", f"moved the folder from {state} to {target}."),
+            ("Evidence", evidence or "none recorded"),
+            ("Next", next_step),
+        ],
+    )
+
     print(f"{state} -> {target}: {gptlib.relative(destination)}")
     print(f"next: {next_step}")
     return 0

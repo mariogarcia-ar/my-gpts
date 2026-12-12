@@ -103,6 +103,21 @@ def scaffold(name: str, description: str, origin: str = "", license_: str = "unk
     )
     (folder / "tests.md").write_text(TESTS_TEMPLATE.format(**fields), encoding="utf-8")
     (folder / "knowledge" / ".gitkeep").write_text("", encoding="utf-8")
+
+    gptlib.journal_path(folder).write_text(gptlib.JOURNAL_HEADER, encoding="utf-8")
+    gptlib.append_journal(
+        folder,
+        "created",
+        [
+            ("Did", "scaffolded README, instructions, knowledge/, tests.md, and journal.md in draft."),
+            ("Next", "see Pending."),
+        ],
+    )
+    for item in (
+        "Replace the placeholders in README.md, instructions.md, and tests.md.",
+        "Record the source, date, and license in the README.",
+    ):
+        gptlib.add_pending(folder, item)
     return folder
 
 

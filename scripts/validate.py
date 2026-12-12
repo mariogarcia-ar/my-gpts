@@ -86,6 +86,25 @@ def check(gpt: Path, max_age_days: int = 30):
         if path is not None and path.is_file() and gptlib.is_scaffold(path):
             add("WARN", f"{gptlib.relative(path)} is still a scaffold; replace the placeholders")
 
+    journal = gptlib.journal_path(gpt)
+    if not journal.is_file():
+        add("ERROR", "missing journal.md: what changed and what is missing lives there")
+    else:
+        text = journal.read_text(encoding="utf-8", errors="replace")
+        if not re.search(r"^### ", text, re.M):
+            add("WARN", "journal.md has no entries")
+        recorded = gptlib.last_promotion_state(gpt)
+        if recorded and recorded != state:
+            add("WARN", f"journal records the last move to {recorded}, but the folder says {state}")
+        stamp = journal.stat().st_mtime
+        touched = [
+            path.name
+            for path in (gpt / "README.md", gpt / "instructions.md", gpt / "SKILL.md", gpt / "tests.md", gpt / "results.md")
+            if path.is_file() and path.stat().st_mtime > stamp + 1
+        ]
+        if touched:
+            add("WARN", "changed after the last journal entry: " + ", ".join(sorted(touched)))
+
     results = gpt / "results.md"
     if not results.is_file():
         if state == "stable":
@@ -119,6 +138,9 @@ def report(gpt: Path, findings) -> tuple:
         print(f"  {finding.level:<5} {finding.message}")
     if not findings:
         print("  OK    no findings")
+    pending = gptlib.pending_items(gpt)
+    if pending:
+        print(f"  NOTE  {len(pending)} pending item(s) in journal.md; run scripts/journal.py <name> --show")
     return errors, warnings
 
 

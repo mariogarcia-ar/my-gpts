@@ -19,6 +19,7 @@ IGNORED = (
     "evals",
     "tests.md",
     "results.md",
+    "journal.md",
     "regressions.md",
     "README.md",
     "__pycache__",

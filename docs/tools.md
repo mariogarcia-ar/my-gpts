@@ -1,21 +1,22 @@
 # Lifecycle tools
 
-Six scripts in `scripts/` cover the whole cycle:
+Seven scripts in `scripts/` cover the whole cycle:
 
 ```
 create or import -> validate -> evaluate -> promote -> package -> maintain
 ```
 
-They only move files you own and write `results.md`. Nothing publishes anywhere.
+They only move files you own and write `results.md` and `journal.md`. Nothing publishes anywhere.
 
 | Stage | Tool | What it does |
 |---|---|---|
-| Create | `new_gpt.py` | Scaffolds `gpts/draft/<name>/` with README, instructions, knowledge, and three stub cases |
+| Create | `new_gpt.py` | Scaffolds `gpts/draft/<name>/` with README, instructions, knowledge, three stub cases, and a journal |
 | Import | `import_gpt.py` | Brings in a prompt file or adapts an existing GPT folder; never overwrites authored content |
-| Validate | `validate.py` | Checks structure, state, cases, stale results, and common secret patterns |
+| Validate | `validate.py` | Checks structure, state, cases, journal, stale results, and common secret patterns |
 | Evaluate | `run_evals.py` | Runs each case against a command and writes `results.md` |
 | Promote | `promote_gpt.py` | Moves `draft` -> `beta` -> `stable`; `--demote` moves `stable` -> `beta` |
 | Package | `build_plugin.py` | Builds an Agent Plugin under `dist/`, with `--version` |
+| Maintain | `journal.py` | Appends to the journal and manages its Pending list |
 
 `scripts/gptlib.py` holds the shared code: name resolution across states, case parsing, `git mv`, and the secret patterns.
 
@@ -62,6 +63,42 @@ A case without `Contains:` or `Does not contain:` is **manual**: `run_evals.py` 
 
 The Spanish keys `Contiene:` and `No contiene:` are still accepted, because imported material often uses them.
 
+## Journal
+
+`journal.md` answers two questions: what did I do, and what is missing. It has a
+living `Pending` checklist and an append-only `Log`; entries are never rewritten.
+
+```md
+# Journal
+
+## Pending
+
+- [ ] Judge the manual cases.
+
+## Log
+
+### 2026-12-12 13:40 · note
+
+- Did: replaced the scaffold with real instructions and three cases.
+- Why: the GPT needed a first version.
+- Evidence: tests.md
+- Next: run the evals.
+```
+
+`new_gpt.py`, `import_gpt.py`, and `promote_gpt.py` append their own entry, including
+the results summary when one exists. For everything else, write it yourself:
+
+```bash
+python scripts/journal.py <name> -m "what changed" --why "the reason" --evidence "case 3" --next "what remains"
+python scripts/journal.py <name> --pending "an open item"
+python scripts/journal.py <name> --done "part of an open item's text"
+python scripts/journal.py <name> --show
+```
+
+`validate.py` fails when the journal is missing and warns when an instruction,
+case, or result file changed after the last entry: an unlogged change is
+indistinguishable from one you forgot.
+
 ## Exit codes
 
 | Code | Meaning |
@@ -78,6 +115,7 @@ The Spanish keys `Contiene:` and `No contiene:` are still accepted, because impo
 - **No model of their own.** `--cmd` is any command that reads the prompt on stdin and writes the answer on stdout. Without it there is no run.
 - **`evals/evals.json` is counted, not checked.** The tools read that layout for structure, but only `tests.md` carries `Contains:` keys.
 - **No marketplace.** `build_plugin.py` writes a local package under `dist/`; publishing is manual and waits for other people to install the plugins.
+- **The journal is not evidence.** It explains decisions; `results.md` is what proves the cases pass. Never write "all cases pass" in the journal without a run behind it.
 - **Tested with a simulated command, not with a real provider.** The walkthrough above was exercised end to end with a stub model, which proves the plumbing, not the evals.
 
 > First-party material. Written for this repository on 2026-12-12; same license as the repository.

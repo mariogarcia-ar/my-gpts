@@ -7,4 +7,5 @@ description: Runs a GPT's tests.md cases under gpts/<state>/<name>/ and records 
 3. Mark each as pass, fail, or not runnable, with the evidence.
 4. Compare with `results.md` and flag regressions.
 5. Unless this is a scheduled run, update `results.md` with the date and model.
+6. After changing an instruction or a case, append the change to `journal.md`: what changed, why, and what remains.
 Do not edit instructions or cases during the evaluation.

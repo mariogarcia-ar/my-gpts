@@ -30,8 +30,33 @@ create or import -> validate -> evaluate -> promote -> package -> maintain
 | Evaluate | `scripts/run_evals.py <name> --cmd "<command>"` |
 | Promote | `scripts/promote_gpt.py <name>` (`--demote` to go back) |
 | Package | `scripts/build_plugin.py <name> --version 0.1.0` |
+| Maintain | `scripts/journal.py <name> -m "<what changed>"` (also `--pending`, `--done`, `--show`) |
 
 Full description, case format, and limits: [docs/tools.md](./docs/tools.md).
+
+## Journal
+
+Every GPT keeps a `journal.md`: a dated log of what changed and a `Pending`
+list of what is missing. It is the answer to "what did I do, and what is left",
+so it is a file, not a memory.
+
+```md
+## Pending
+
+- [ ] Judge the manual cases.
+
+## Log
+
+### 2026-12-12 13:40 · note
+
+- Did: replaced the scaffold with real instructions and three cases.
+- Why: the GPT needed a first version.
+- Evidence: tests.md
+- Next: run the evals.
+```
+
+Creating, importing, and promoting append their own entry. `validate.py` warns
+when the journal is missing or older than the files it describes.
 
 ## Structure
 
@@ -42,7 +67,9 @@ gpts/
 │       ├── README.md      # What it does, origins, debugging notes
 │       ├── instructions.md
 │       ├── knowledge/
-│       └── tests.md
+│       ├── tests.md
+│       ├── results.md     # Last eval run, written by run_evals.py
+│       └── journal.md     # Dated log of changes + Pending list
 ├── beta/
 └── stable/
 docs/gpts/             # Build and curation guide

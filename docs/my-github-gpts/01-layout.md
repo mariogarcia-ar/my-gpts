@@ -8,17 +8,20 @@ One rule decides everything: **a skill is a folder whose name matches its `name`
 my-gpts/
 ├── AGENTS.md                  # how to work in this repo
 ├── README.md                  # collection index
+├── scripts/                   # lifecycle tools: create, import, validate, evaluate, promote, package, journal
 ├── gpts/
 │   ├── draft/
 │   ├── beta/
 │   └── stable/
 │       └── <name>/            # same skill layout in every state
 │           ├── SKILL.md       # frontmatter + the instructions
-│           ├── README.md      # scope, what it does NOT do, changelog
+│           ├── README.md      # scope, what it does NOT do, origins
 │           ├── references/    # knowledge, loaded on demand
 │           ├── scripts/       # optional, executable helpers
-│           └── evals/
-│               └── evals.json # test cases
+│           ├── evals/
+│           │   └── evals.json # test cases
+│           ├── results.md     # last run, written by run_evals.py
+│           └── journal.md     # what changed, why, and what is still missing
 └── docs/                      # these guides
 ```
 
@@ -39,6 +42,7 @@ This is the file that teaches any agent how to maintain the collection. Keep it 
 * Every GPT has at least 3 evals in `evals/evals.json` before leaving `draft`.
 * Never paste a whole style guide into `SKILL.md`; link a reference file instead.
 * State is the folder only. Do not repeat it in the README or the index.
+* Every change appends an entry to `journal.md`; what is missing goes in its Pending list.
 ```
 
 Those lines prevent most of the mistakes this repository can make.

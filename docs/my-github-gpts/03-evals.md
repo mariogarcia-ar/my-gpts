@@ -99,6 +99,17 @@ Deletion is a legitimate, common outcome. A skill that only adds ceremony is mai
 
 Change one thing per iteration. Two changes in one step and you cannot tell which one worked.
 
+## Where the run and the decision are stored
+
+Two files, two jobs:
+
+| File | Holds | Written by |
+|---|---|---|
+| `results.md` | The last run: date, command, and each case's outcome | `scripts/run_evals.py` |
+| `journal.md` | The decision: what changed, why, and what is still missing | `scripts/journal.py`, plus the other lifecycle tools |
+
+`results.md` proves the cases pass; the journal explains why they were touched. A stable GPT needs both, and neither replaces the other.
+
 ## Cost discipline
 
 Evals cost tokens. Keep the set small and honest: 3–5 cases for most skills, expanded only when a real regression slips through. A 40-case suite nobody runs is worse than 4 cases run every change.
