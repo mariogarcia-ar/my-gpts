@@ -1,32 +1,36 @@
-mi idea es tener una coleccion curada de gpts para usarlos en diferentes escenarios 
+# my-gpts
 
-en algunos caos voy a tener un clone pero la idea es que pasen por 3 estadios 
-- idea 
-- en prueba
-- es genial 
+Colección curada de GPTs para distintos escenarios, con su material e instrucciones versionados para no tener que reescribirlos cada vez.
 
-o similiar , que me permita ir depuranto y no tener que escribirlo siempre 
+## Flujo de trabajo
 
-en algunos cassos no voy a poder tener todo el material pero voy a ir recopilando codigo de diferentes fuentes, y tratando de hacer que funcione 
+Cada GPT avanza por tres estados, lo que permite depurarlo de forma incremental:
 
-una fuente puede ser
+| Estado | Significado |
+|---|---|
+| `idea` | Concepto anotado, sin material completo |
+| `en-prueba` | Prompt funcional en uso, sujeto a cambios |
+| `es-genial` | Estable y curado: listo para reutilizar |
 
-para buscar cuales fueron los mas usados en gpt
-https://gptstore.ai/es/gpts
+## Estructura
 
-<fuente>
-No existe un repositorio oficial de los antiguos GPT, ya que OpenAI cerró la GPT Store y reemplazó todo el ecosistema por el nuevo Directorio de complementos (plugins). Sin embargo, puedes encontrar tanto las versiones nuevas como los prompts originales en estas alternativas:
+```
+gpts/
+└── <nombre-del-gpt>/
+    ├── README.md      # Qué hace, estado, notas de depuración
+    └── ...            # Prompt, material de referencia, código
+```
 
-1. El reemplazo oficial en ChatGPT
+## Origen del material
 
-• Directorio de complementos: Entra a chatgpt.com/plugins (o desde la barra lateral en ChatGPT). Allí encontrarás los GPTs populares que sus creadores ya migraron al nuevo formato. [1] (https://help.openai.com/es-419/articles/20001256-plugins-in-chatgpt), [2] (https://tactiq.io/es/aprende/mejores-conectores-chatgpt), [3] (https://chatgpt.com/es-419/features/plugins/)
+No siempre se dispondrá del material original completo: algunos GPTs serán clones o reconstrucciones, recopilando código e instrucciones de distintas fuentes hasta lograr una versión que funcione.
 
-2. Repositorios comunitarios en GitHub (para rescatar instrucciones)
+### Fuentes
 
-Si buscabas un GPT famoso que no fue migrado, varios desarrolladores recopilaron las instrucciones (system prompts) de miles de GPTs públicos antes del cierre para que puedas copiarlas y armar tu propio Proyecto o Complemento:
-• B3o/GPTS-Prompt-Collection en GitHub: Una de las colecciones más extensas de prompts extraídos de GPTs populares.
-• tjadamlee/GPTs-prompts en GitHub: Reúne las instrucciones de sistema de decenas de GPTs conocidos de programación, SEO, redacción y análisis.
-• f/prompts.chat en GitHub: El repositorio abierto más grande de prompts y roles estructurados para reutilizar en ChatGPT o cualquier otro modelo. [1] (https://github.com/tjadamlee/GPTs-prompts), [2] (https://github.com/topics/chatgpt-prompts), [3] (https://github.com/topics/gpts)
-Si me dices el nombre del GPT o qué tarea hacía, puedo ayudarte a buscar su system prompt exacto o redactarte uno equivalente para que lo uses en un Proyecto o Complemento.
+- [gptstore.ai](https://gptstore.ai/es/gpts) — GPTs más usados.
+- [B3o/GPTS-Prompt-Collection](https://github.com/B3o/GPTS-Prompt-Collection) — colección extensa de system prompts extraídos de GPTs públicos.
+- [tjadamlee/GPTs-prompts](https://github.com/tjadamlee/GPTs-prompts) — instrucciones de GPTs conocidos (programación, SEO, redacción, análisis).
+- [f/prompts.chat](https://github.com/f/prompts.chat) — repositorio abierto de prompts y roles estructurados.
+- Directorio oficial de complementos (`chatgpt.com/plugins`) — GPTs migrados al nuevo formato.
 
-</fuente>
+> La GPT Store original fue cerrada por OpenAI y reemplazada por el Directorio de complementos; los repositorios comunitarios son la vía para recuperar instrucciones antiguas.
