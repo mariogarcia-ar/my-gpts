@@ -60,6 +60,8 @@ After the first run, convert the expected outputs into checks you can repeat. Ke
 
 Use an LLM judge for tone and shape; assert deterministically anything that can be asserted deterministically.
 
+In this repository the deterministic part lives in `tests.md` as `Contains:` and `Does not contain:` phrases, and `scripts/run_evals.py` checks them. Cases with neither key are recorded as `manual`: judge those yourself. See [../tools.md](../tools.md).
+
 ## Testing the description separately
 
 Triggering is a different failure from quality. Build about 20 queries: 8–10 that should activate the skill, 8–10 that should not.

@@ -33,25 +33,14 @@ Only two component types are portable: **skills** and **MCP servers**. Agents an
 
 ## Build step
 
-The authored layout (`gpts/<state>/<name>/SKILL.md`) and the packaged layout (`skills/<name>/SKILL.md`) differ only by nesting. Make that mechanical instead of maintaining two copies:
+The authored layout (`gpts/<state>/<name>/SKILL.md`) and the packaged layout (`skills/<name>/SKILL.md`) differ only by nesting. `scripts/build_plugin.py` makes that mechanical instead of maintaining two copies:
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-for src in gpts/*/*/; do
-  name=$(basename "$src")
-  out="dist/$name"
-  rm -rf "$out"
-  mkdir -p "$out/skills"
-  cp -r "$src" "$out/skills/$name"
-  rm -rf "$out/skills/$name/evals" "$out/skills/$name/README.md"
-  jq -n --arg n "$name" \
-    '{ "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-       name: $n, version: "0.1.0" }' > "$out/plugin.json"
-done
+python scripts/build_plugin.py <name> --version 0.1.0   # one GPT -> dist/<name>/
+python scripts/build_plugin.py                           # the skill kit -> dist/my-gpts-kit/
 ```
 
-Drop `evals/` from the package: tests are yours, not the installer's. Keep the README out too — the client shows the skill's `description`.
+It drops `evals/`, `tests.md`, `results.md`, and `README.md` from the package: tests are yours, not the installer's, and the client shows the skill's `description`. If the GPT has no `SKILL.md`, the script generates one from `instructions.md` plus the README's first paragraph and says so; it never edits the authored copy. See [../tools.md](../tools.md).
 
 ## Using it locally
 

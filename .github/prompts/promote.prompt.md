@@ -4,6 +4,6 @@ agent: curator
 argument-hint: GPT name
 ---
 For the GPT `${input:name}` in `gpts/draft/` or `gpts/beta/`: use the
-`evaluate-skill` skill, ask the `reviewer` subagent for a review, and move the
-folder to `gpts/stable/<name>/` only if every case passes and there are no High
-findings. Otherwise, list what is missing.
+`evaluate-skill` skill, ask the `reviewer` subagent for a review, and run
+`python scripts/promote_gpt.py <name>` only if every case passes and there are no
+High findings. Otherwise, list what is missing.

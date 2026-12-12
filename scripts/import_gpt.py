@@ -94,8 +94,13 @@ def record_origin(folder: Path, source: Path, origin: str, license_: str) -> Non
         return
     lines = text.splitlines()
     if "## Origins" in lines:
-        index = lines.index("## Origins")
-        lines[index + 1 : index + 1] = ["", line]
+        start = lines.index("## Origins")
+        end = start + 1
+        while end < len(lines) and not lines[end].startswith("## "):
+            end += 1
+        while end > start + 1 and not lines[end - 1].strip():
+            end -= 1
+        lines.insert(end, line)
     else:
         lines += ["", "## Origins", "", line]
     readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -116,6 +121,11 @@ def main(argv=None) -> int:
     if not gptlib.NAME_RE.match(args.name):
         print(f"error: '{args.name}' is not a valid name; use lowercase letters, digits, and hyphens", file=sys.stderr)
         return 2
+
+    same = gptlib.find_gpts(args.name)
+    if same and args.source.resolve() == same[0].resolve():
+        print("error: the source is the target GPT; nothing to import", file=sys.stderr)
+        return 1
 
     try:
         existing = gptlib.find_gpts(args.name)

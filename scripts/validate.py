@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ from gptlib import GptError
 
 MIN_CASES = 3
 STATE_FIELD_RE = re.compile(r"^\s*(?:state|estado)\s*:", re.I | re.M)
+UNKNOWN_LICENSE_RE = re.compile(r"(?i)(?:license|licencia)\s*[:\-]\s*(?:unknown|desconocida)")
 
 
 class Finding:
@@ -48,8 +50,8 @@ def check(gpt: Path, max_age_days: int = 30):
             add("WARN", "README repeats the state; the folder is the state")
         if "## Origins" not in text:
             add("WARN", "README has no '## Origins' section (source, date, license)")
-        elif "unknown" in text.lower() and "license" in text.lower():
-            add("WARN", "README still records an unknown license")
+        elif UNKNOWN_LICENSE_RE.search(text):
+            add("WARN", "README records an unknown license")
 
     instructions = None
     for name in ("instructions.md", "SKILL.md"):
@@ -95,7 +97,7 @@ def check(gpt: Path, max_age_days: int = 30):
         match = re.search(r"^-\s*Date:\s*(.+)$", text, re.M)
         stamp = gptlib.parse_date(match.group(1)) if match else None
         if stamp is None:
-            stamp = gptlib.now().fromtimestamp(results.stat().st_mtime).astimezone()
+            stamp = dt.datetime.fromtimestamp(results.stat().st_mtime).astimezone()
         age = (gptlib.now() - stamp).days
         if age > max_age_days:
             add("WARN", f"results.md is {age} days old (limit {max_age_days}); rerun the evals")

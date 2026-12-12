@@ -12,3 +12,6 @@ Curated collection of GPTs: each one lives in `gpts/<state>/<name>/` with `READM
 - Every behavior change adds or updates a case in `tests.md`.
 - Do not include secrets or real data. Do not invent results.
 - Custom ChatGPT GPTs were retired: the destination is skills and plugins.
+- Use `scripts/` for the lifecycle instead of doing it by hand: `new_gpt.py`,
+  `import_gpt.py`, `validate.py`, `run_evals.py`, `promote_gpt.py`,
+  `build_plugin.py`. See `docs/tools.md`.

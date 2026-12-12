@@ -14,6 +14,25 @@ Each GPT moves through three states, which keeps refactoring incremental:
 
 The folder is the state: promoting a GPT is a `git mv` to the next folder.
 
+## Lifecycle tools
+
+`scripts/` drives the whole cycle, so the rules live in code instead of memory:
+
+```
+create or import -> validate -> evaluate -> promote -> package -> maintain
+```
+
+| Stage | Tool |
+|---|---|
+| Create | `scripts/new_gpt.py <name> -d "<description>"` |
+| Import | `scripts/import_gpt.py <source> <name> -d "<description>"` |
+| Validate | `scripts/validate.py <name>` or `--all` |
+| Evaluate | `scripts/run_evals.py <name> --cmd "<command>"` |
+| Promote | `scripts/promote_gpt.py <name>` (`--demote` to go back) |
+| Package | `scripts/build_plugin.py <name> --version 0.1.0` |
+
+Full description, case format, and limits: [docs/tools.md](./docs/tools.md).
+
 ## Structure
 
 ```
@@ -45,6 +64,7 @@ The original material will not always be available: some GPTs will be clones or 
 
 ## Documentation
 
+- [docs/tools.md](./docs/tools.md) — lifecycle tools: create, import, validate, evaluate, promote, package.
 - [docs/my-github-min/](./docs/my-github-min/README.md) — minimal Copilot setup: three files, one page.
 - [docs/my-github/](./docs/my-github/README.md) — full Copilot customization reference: instructions, skills, agents, hooks, MCP.
 - [docs/stack-2026/](./docs/stack-2026/README.md) — what the 2026 agent stack actually is: standards, deprecations, choices.
