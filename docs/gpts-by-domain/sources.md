@@ -13,7 +13,7 @@ a category listing there, a filtered GPT here.
 
 ## Method
 
-1. **Taxonomy with Tavily.** One `advanced` search per domain (7 searches, 2026-12-12) asking for
+1. **Taxonomy with Tavily.** One `advanced` search per domain (8 searches, 2026-12-12) asking for
    the real AI use-case breakdown of that industry, for example *"AI use case categories for
    restaurants menu engineering food cost reservations HACCP staff scheduling delivery marketing"*.
    The answer set the subdomains used in each page's coverage map, so the map reflects industry
@@ -43,10 +43,18 @@ a category listing there, a filtered GPT here.
 | Banking | banking, bank, credit analysis, AML, anti money laundering, risk management, treasury, wealth management, investment banking, retail banking, loan, mortgage, financial compliance, bank statement, banking analyst, banking regulation, credit memo, financial spreading, corporate banking, retail bank products, banking operations, payment operations bank, investment banking interview, private equity, financial modeling, risk analyst bank, 银行 |
 | Automotive | automotive, car, vehicle, dealership, OBD, car diagnostic, EV, electric vehicle, auto repair, car buying, fleet, automotive manufacturing, connected car, ADAS, car mechanic, automotive engineering, vehicle inspection, auto parts, car insurance, automotive industry, car rental, vehicle wrap, car detailing, autonomous vehicle, car salesman, 汽车 |
 | Restaurants | restaurant, menu engineering, food cost, chef, recipe, restaurant marketing, restaurant management, food safety, HACCP, barista, sommelier, pizzeria, coffee shop, restaurant franchise, kitchen operations, food delivery, restaurant reservation, catering, restaurant menu, wine pairing, restaurant reviews, restaurant owner, 餐厅, restaurante |
+| SMEs & small business | pyme, pymes, small business, SME, SMB, entrepreneur, solopreneur, freelancer, small business marketing, small business accounting, bookkeeping, invoicing, payroll, business plan, small business hr, small business legal, small business tax, startup, autonomo, emprendedor, small business customer service, inventory small business, small business ecommerce, small business finance, business administration, pequeña empresa, 小企业, small business loan |
 
-Total: **7 Tavily searches**, **201 directory queries**, **243 result pages parsed** (24 cards
-each, pages 1–2 per query), yielding **2,295 unique GPTs** before filtering. After scoring, 1,224
-of them matched a domain and its subdomains; the rest were dropped as off-topic.
+Collection ran in two passes, with **8 Tavily searches** in total (one industry taxonomy each):
+
+| Pass | Domains | Directory queries | Result pages parsed | Unique candidates | Matched after filter |
+|---|---|---:|---:|---:|---:|
+| First | 7 (cybersecurity, AI, oil and gas, fintech, banking, automotive, restaurants) | 201 | 243 | 2,295 | 1,224 |
+| Second | SMEs & small business | 28 | 36 | 399 | 178 |
+
+Pages hold 24 cards each, and up to two pages were read per query. Candidates are de-duplicated
+within a domain, not across domains, because the same GPT can legitimately be relevant to two
+industries. Everything else was dropped as off-topic.
 
 ## Limits worth knowing
 

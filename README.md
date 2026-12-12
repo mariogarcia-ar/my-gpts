@@ -127,4 +127,4 @@ folder is a validation error (`scripts/validate.py`), because GPTs are material,
 - [docs/stack-github/](./docs/stack-github/README.md) — the GitHub agent stack: surfaces, customizations, review, automation, governance.
 - [docs/gpts/](./docs/gpts/README.md) — building GPTs: anatomy, instructions, knowledge, capabilities, actions, lifecycle, curation.
 - [docs/gpts-best/](./docs/gpts-best/README.md) — best GPTs by category: 51 categories, the ten most rated in each.
-- [docs/gpts-by-domain/](./docs/gpts-by-domain/README.md) — the same catalogue by business domain: cybersecurity, AI, oil and gas, fintech, banking, automotive, restaurants.
+- [docs/gpts-by-domain/](./docs/gpts-by-domain/README.md) — the same catalogue by business domain: cybersecurity, AI, oil and gas, fintech, banking, automotive, restaurants, SMEs.

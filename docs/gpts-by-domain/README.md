@@ -1,6 +1,6 @@
 # GPTs by business domain
 
-The directory at gptstore.ai organizes GPTs by *task* (Research, Finance, Tech Support…), not by *industry*. If you work in a specific sector, the category view is useless: there is no security, oil and gas, banking or automotive category at all. This folder rebuilds the catalogue around business domains, using targeted search plus a relevance filter.
+The directory at gptstore.ai organizes GPTs by *task* (Research, Finance, Tech Support…), not by *industry*. If you work in a specific sector, the category view is useless: there is no security, oil and gas, banking, automotive or SME category at all. This folder rebuilds the catalogue around business domains, using targeted search plus a relevance filter.
 
 > Snapshot of 2026-12-12. Every figure comes from gptstore.ai; Tavily was used only to shape the subdomain taxonomy of each industry.
 
@@ -15,6 +15,7 @@ The directory at gptstore.ai organizes GPTs by *task* (Research, Finance, Tech S
 | Banking | 111 | [Investment Banking Tech Prep with…](https://gptstore.ai/gpts/9dK0wthg6S-investment-banking-tech-prep-with-recalc-academy) (516 ratings) | [banking/](./banking/README.md) |
 | Automotive | 102 | [Car Assistant (Car expert, Mechanic…](https://gptstore.ai/gpts/rFFfDZ8qjd-car-selection-assistant-car-expert-car-advisor) (1,573 ratings) | [automotive/](./automotive/README.md) |
 | Restaurants | 218 | [Recipes Generator, Cooking, Nutrition…](https://gptstore.ai/gpts/8MX5Sit4tF-mimic-from-picture-to-plate-snap-cook-savor) (2,859 ratings) | [restaurants/](./restaurants/README.md) |
+| SMEs & small business | 178 | [Business Plan & Startup Guru](https://gptstore.ai/gpts/gUoKJ_oOJT-cooking-recipes) (6,764 ratings) | [smes/](./smes/README.md) |
 
 ## How to read these pages
 

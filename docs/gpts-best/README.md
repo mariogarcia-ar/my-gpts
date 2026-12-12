@@ -70,4 +70,4 @@ The lists are useful as a map of what exists, not as an endorsement: several of 
 
 Category pages were read from gptstore.ai on 2026-12-12, the first 10 pages of every category (24 GPTs per page), and ranked locally by the number of ratings shown on each card. Full method, limits and sources: [sources.md](./sources.md).
 
-Looking for a specific industry instead of a task category — security, oil and gas, banking, automotive, restaurants? See [docs/gpts-by-domain](../gpts-by-domain/README.md), which rebuilds this catalogue around business domains.
+Looking for a specific industry instead of a task category — security, oil and gas, banking, automotive, restaurants, SMEs? See [docs/gpts-by-domain](../gpts-by-domain/README.md), which rebuilds this catalogue around business domains.
