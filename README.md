@@ -90,6 +90,33 @@ The original material will not always be available: some GPTs will be clones or 
 
 > Custom GPTs retire on December 11, 2026; their replacement is *plugins* (skills + apps). The GPT Store no longer accepts new publications. Community repositories remain the way to recover old instructions.
 
+## Environment
+
+The repository needs no secrets to work on its files, but the optional tools do:
+
+| Variable | Used by | Get it |
+|---|---|---|
+| `TAVILY_API_KEY` | the `tavily` MCP server in [.mcp.json](./.mcp.json), and ad-hoc research | <https://app.tavily.com/home> (`tvly-…`) |
+
+`.mcp.json` references the key as `Bearer ${TAVILY_API_KEY}`; it never contains the value. Copy
+[.env.example](./.env.example), or export the variable, in **the environment of the process that
+starts VS Code** — the Copilot harness does not read `.env` files, so a populated `.env` only
+works if something exports it first.
+
+```bash
+# Option 1: load a local .env into the shell that launches the editor
+set -a; . ./.env; set +a; code .
+
+# Option 2: persist it for the session/desktop
+echo 'export TAVILY_API_KEY=tvly-…' >> ~/.profile
+
+# Option 3: keep it out of the workspace entirely
+# ~/.copilot/mcp-config.json, with the literal value in the header
+```
+
+`.env` is git-ignored; `.env.example` is committed as the contract. A `.env` file inside a GPT
+folder is a validation error (`scripts/validate.py`), because GPTs are material, not runtimes.
+
 ## Documentation
 
 - [docs/tools.md](./docs/tools.md) — lifecycle tools: create, import, validate, evaluate, promote, package.
