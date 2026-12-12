@@ -2,6 +2,11 @@
 
 A curated collection of GPTs for different scenarios, with their material and instructions versioned so they never have to be rewritten from scratch.
 
+A GPT here is either **one agent** or a **team of role agents** working together. A delivery team,
+for example, is `sa` (solution architecture) → `ba` (requirements) → `pm` (plan) → `dev`
+(implementation) → `qa` (verification): five prompts in one folder, each with its own standards,
+coordinated by an orchestrator instead of squeezed into one instruction file.
+
 ## Workflow
 
 Each GPT moves through three states, which keeps refactoring incremental:
@@ -64,17 +69,35 @@ describes.
 ```
 gpts/
 ├── draft/
-│   └── <gpt-name>/
-│       ├── README.md      # What it does, origins, debugging notes
-│       ├── instructions.md
-│       ├── knowledge/
-│       ├── tests.md
-│       ├── results.md     # Last eval run, written by run_evals.py
-│       └── journal.md     # Dated log of changes + Pending list
+│   ├── <single-gpt>/
+│   │   ├── README.md      # What it does, origins, debugging notes
+│   │   ├── instructions.md
+│   │   ├── knowledge/
+│   │   ├── tests.md
+│   │   ├── results.md     # Last eval run, written by run_evals.py
+│   │   └── journal.md     # Dated log of changes + Pending list
+│   └── <team-gpt>/        # Same folder, plus one folder per role
+│       ├── README.md      # Includes the Roles table and the handoff contract
+│       ├── instructions.md  # The orchestrator: routes and carries artifacts
+│       ├── roles/
+│       │   ├── sa/instructions.md
+│       │   ├── ba/instructions.md
+│       │   ├── pm/instructions.md
+│       │   ├── dev/instructions.md
+│       │   └── qa/instructions.md
+│       ├── knowledge/     # Shared reference material
+│       ├── tests.md       # Routing, handoff, back-edge, out of scope
+│       ├── results.md
+│       └── journal.md
 ├── beta/
 └── stable/
 docs/gpts/             # Build and curation guide
 ```
+
+The state, the journal, the cases and the gates do not change between the two shapes: a team is
+one GPT that happens to be made of several prompts. `scripts/new_gpt.py --team sa,ba,pm,dev,qa`
+scaffolds one; [docs/tools.md](./docs/tools.md#one-agent-or-a-team) has the rules `validate.py`
+enforces.
 
 ## Where the material comes from
 

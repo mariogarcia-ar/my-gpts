@@ -59,11 +59,38 @@ def check(gpt: Path, max_age_days: int = 30):
         if candidate.is_file() and candidate.read_text(encoding="utf-8", errors="replace").strip():
             instructions = candidate
             break
-    if not instructions:
-        add("ERROR", "missing non-empty instructions.md or SKILL.md")
 
-    if not (gpt / "knowledge").is_dir() and not (gpt / "references").is_dir():
-        add("WARN", "missing knowledge/ or references/ directory")
+    team = gptlib.is_team(gpt)
+    roles = gptlib.role_instructions(gpt)
+    if not instructions:
+        what = "instructions.md or SKILL.md (the team orchestrator)" if team else "instructions.md or SKILL.md"
+        add("ERROR", f"missing non-empty {what}")
+
+    if team:
+        if len(roles) < 2:
+            add("ERROR", f"a team needs at least 2 roles under roles/; found {len(roles)}")
+        elif len(roles) > 8:
+            add("WARN", f"{len(roles)} roles is a lot for one orchestrator; consider splitting the team")
+        for role, file in roles:
+            if file is None:
+                add("ERROR", f"role '{role}' has no non-empty instructions.md")
+            if not gptlib.NAME_RE.match(role):
+                suggestion = re.sub(r"[^a-z0-9]+", "-", role.lower()).strip("-")
+                add("WARN", f"role '{role}' should be lowercase with hyphens (suggested: '{suggestion}')")
+        if readme.is_file():
+            text = readme.read_text(encoding="utf-8", errors="replace")
+            if "## Roles" not in text:
+                add("WARN", "team README has no '## Roles' section listing who does what")
+            if "handoff" not in text.lower():
+                add("WARN", "team README does not describe the handoff between roles")
+
+    def has_knowledge() -> bool:
+        if (gpt / "knowledge").is_dir() or (gpt / "references").is_dir():
+            return True
+        return any((path / "knowledge").is_dir() or (path / "references").is_dir() for _, path in roles)
+
+    if not has_knowledge():
+        add("WARN", "missing knowledge/ or references/ directory (at team or role level)")
 
     cases, source = gptlib.load_cases(gpt)
     if not source:
@@ -81,8 +108,15 @@ def check(gpt: Path, max_age_days: int = 30):
                 add("ERROR", f"{label} has no Input")
             if not case.expected.strip():
                 add("WARN", f"{label} has no Expected result")
+        if team and not any(
+            re.search(r"handoff|hand-off|route|routing|delegat|hand ?over", f"{case.title} {case.input} {case.expected}", re.I)
+            for case in cases
+        ):
+            add("WARN", "no case covers routing or handoff between roles; a team fails there first")
 
-    for path in (gpt / "README.md", gpt / "tests.md", instructions):
+    scaffolded = [gpt / "README.md", gpt / "tests.md", instructions]
+    scaffolded += [file for _, file in roles if file is not None]
+    for path in scaffolded:
         if path is not None and path.is_file() and gptlib.is_scaffold(path):
             add("WARN", f"{gptlib.relative(path)} is still a scaffold; replace the placeholders")
 
@@ -97,9 +131,11 @@ def check(gpt: Path, max_age_days: int = 30):
         if recorded and recorded != state:
             add("WARN", f"journal records the last move to {recorded}, but the folder says {state}")
         stamp = journal.stat().st_mtime
+        watched = [gpt / "README.md", gpt / "instructions.md", gpt / "SKILL.md", gpt / "tests.md", gpt / "results.md"]
+        watched += [file for _, file in roles if file is not None]
         touched = [
-            path.name
-            for path in (gpt / "README.md", gpt / "instructions.md", gpt / "SKILL.md", gpt / "tests.md", gpt / "results.md")
+            gptlib.relative(path)
+            for path in watched
             if path.is_file() and path.stat().st_mtime > stamp + 1
         ]
         if touched:

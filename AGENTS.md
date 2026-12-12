@@ -3,6 +3,11 @@
 Curated collection of GPTs: each one lives in `gpts/<state>/<name>/` with `README.md`,
 `instructions.md`, `knowledge/`, and `tests.md`.
 
+A GPT is either **one agent** or a **team of role agents** that hand work to each other
+(`roles/sa/`, `roles/ba/`, `roles/pm/`, `roles/dev/`, `roles/qa/`). Both shapes share the same
+folder, journal, cases and promotion gates; in a team, the root `instructions.md` is the
+orchestrator and each role carries its own instructions. Full layout and rules: `docs/tools.md`.
+
 - **Language (primary rule):** English is the default for file names, folders, and content, including documentation, skills, agents, and prompts.
 - The state is the folder that contains the GPT: `gpts/draft/` (incomplete), `gpts/beta/` (in use, changing), `gpts/stable/` (curated and validated). Do not repeat the state in the GPT README.
 - Changing state means moving the folder with `git mv`, not editing a line.

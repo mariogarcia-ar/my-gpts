@@ -260,6 +260,38 @@ def one_line(text: str, limit: int = 120) -> str:
     return flat.replace("|", "\\|")
 
 
+ROLES = "roles"
+
+
+def is_team(gpt: Path) -> bool:
+    """A GPT is a team when it carries role folders; otherwise it is a single agent."""
+    return (gpt / ROLES).is_dir()
+
+
+def role_dirs(gpt: Path):
+    """Return (name, path) for every role folder, sorted by name."""
+    folder = gpt / ROLES
+    if not folder.is_dir():
+        return []
+    return sorted(
+        (p.name, p) for p in folder.iterdir() if p.is_dir() and not p.name.startswith(".")
+    )
+
+
+def role_instructions(gpt: Path):
+    """Non-empty instructions file for each role, or (name, None) when missing."""
+    found = []
+    for name, path in role_dirs(gpt):
+        for candidate in ("instructions.md", "SKILL.md"):
+            file = path / candidate
+            if file.is_file() and file.read_text(encoding="utf-8", errors="replace").strip():
+                found.append((name, file))
+                break
+        else:
+            found.append((name, None))
+    return found
+
+
 JOURNAL = "journal.md"
 
 JOURNAL_HEADER = """# Journal
