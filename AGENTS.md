@@ -12,6 +12,9 @@ Curated collection of GPTs: each one lives in `gpts/<state>/<name>/` with `READM
 - Record the origin, date, and license of all external material.
 - Every behavior change adds or updates a case in `tests.md`.
 - Do not include secrets or real data. Do not invent results.
+- Tools that need credentials read them from the environment: `.mcp.json` references
+  `TAVILY_API_KEY` as `Bearer ${TAVILY_API_KEY}`, never a literal value. Where to get it and the
+  three supported ways to provide it: `README.md` § Environment. Never commit a filled `.env`.
 - Custom ChatGPT GPTs were retired: the destination is skills and plugins.
 - Use `scripts/` for the lifecycle instead of doing it by hand: `new_gpt.py`,
   `import_gpt.py`, `validate.py`, `run_evals.py`, `promote_gpt.py`,
