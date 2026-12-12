@@ -25,6 +25,10 @@ The VS Code documentation tree changed in 2026: the canonical pages now live und
 | [Migrate customizations](https://code.visualstudio.com/docs/agent-customization/migrate-customizations) | What maps to what, prompt→skill conversion, verification |
 | [Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | Feature/location table, IDE support matrix |
 | [Add repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | `applyTo` syntax, `excludeAgent` |
+| [Agent plugin authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) | `plugin.json` manifest, `skills/` + `mcp.json` discovery, `com.github.copilot` namespace, plugin format auto-detection |
+| [Agent Plugins 1.0.0 spec](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) | Two portable component types, fixed locations, `$schema` requirement, non-goals |
+| [MCP specification `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | Stateless revision: no protocol sessions, no `Mcp-Session-Id` |
+| [agentskills.io](https://agentskills.io) | Format authority, client showcase |
 
 ## Secondary sources
 

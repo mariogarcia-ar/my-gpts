@@ -10,13 +10,25 @@ Copilot customization is not one file: it is a set of layers, each with a differ
 
 | Need | Artifact | Trigger | Location |
 |---|---|---|---|
-| Project conventions, always on | Custom instructions | Automatic | `.github/copilot-instructions.md` |
+| Project conventions, always on | Custom instructions | Automatic | `AGENTS.md` or `.github/copilot-instructions.md` |
 | Rules that only apply to some files | File-scoped instructions | Glob match | `.github/instructions/*.instructions.md` |
 | A multi-step workflow, with scripts or templates | Agent skill | Automatic or `/name` | `.github/skills/<name>/SKILL.md` |
 | A role with its own tools and model | Custom agent | Selected, or delegated to | `.github/agents/<name>.agent.md` |
 | A step that must run every time | Hook | Lifecycle event | `.github/hooks/*.json` |
 | Access to an external system | MCP server | Model calls the tool | workspace `.mcp.json` |
-| A bundle to share with others | Agent plugin | Installed | Marketplace or source |
+| A bundle to share with others | Agent plugin | Installed | `plugin.json` + `skills/` + `mcp.json` |
+
+## What travels and what does not
+
+A plugin follows the vendor-neutral **Agent Plugins 1.0** spec (`$schema: https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`). Only two component types are portable; the rest are client extensions under a reverse-domain namespace:
+
+| Component | Status in a plugin |
+|---|---|
+| Skills | Portable — `skills/<name>/SKILL.md` |
+| MCP servers | Portable — `mcp.json` at the plugin root |
+| Agents, hooks, automations | **Client-specific** — `com.github.copilot/agents/`, `com.github.copilot/hooks/` |
+
+So a plugin can ship your reviewer agent, but only Copilot reads it from there. Skills and MCP servers are what any compatible client loads. See [../stack-2026/01-standards.md](../stack-2026/01-standards.md#agent-plugins-100--how-to-ship-it).
 
 ## Six rules
 
@@ -31,8 +43,8 @@ Copilot customization is not one file: it is a set of layers, each with a differ
 
 ```
 project/
+├── AGENTS.md                          # project-wide conventions (portable)
 ├── .github/
-│   ├── copilot-instructions.md        # project-wide conventions
 │   ├── instructions/
 │   │   ├── python-tests.instructions.md
 │   │   └── react.instructions.md
@@ -43,9 +55,10 @@ project/
 │   │       └── SKILL.md
 │   └── hooks/
 │       └── format.json
-├── .mcp.json                          # shared MCP servers
-└── AGENTS.md                          # optional cross-agent equivalent
+└── .mcp.json                          # shared MCP servers
 ```
+
+Pick one instructions filename: `AGENTS.md` if other agents also work in the repository, `.github/copilot-instructions.md` if it is Copilot-only. Maintaining both is how they start disagreeing.
 
 ## Harnesses, not models
 

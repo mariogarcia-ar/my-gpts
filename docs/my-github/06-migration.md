@@ -14,6 +14,8 @@ The customization model changed significantly in 2026. Most existing tutorials a
 | `chat.modeFilesLocations` | `chat.agentFilesLocations` (still supported) | Older setting deprecated |
 | `infer` in agent frontmatter | `user-invocable` + `disable-model-invocation` | Two separate controls now |
 
+Platform-level retirements (Assistants API, Agent Builder, custom GPTs) are collected in [../stack-2026/02-deprecations.md](../stack-2026/02-deprecations.md); they are outside the editor but they usually explain why a tutorial's code no longer runs.
+
 ## Local harness → Copilot
 
 The Local harness is the old in-editor implementation. The Copilot harness is the shared runtime used by VS Code, Copilot CLI, and the Copilot app, and it reads customization files from native folders.

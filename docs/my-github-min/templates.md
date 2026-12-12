@@ -2,7 +2,9 @@
 
 Replace the placeholders. Delete lines that do not apply — shorter is better.
 
-## `.github/copilot-instructions.md`
+## `AGENTS.md` (or `.github/copilot-instructions.md`)
+
+Same content either way. `AGENTS.md` is the portable one.
 
 ```markdown
 # Project conventions

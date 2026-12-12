@@ -8,12 +8,25 @@ Model Context Protocol connects the agent to external tools and data: databases,
 |---|---|---|
 | Workspace, shared | `.mcp.json` at the repository root | Native, portable across Copilot clients |
 | Personal / global | `~/.copilot/mcp-config.json` (`$COPILOT_HOME/mcp-config.json` if set) | Native |
-| Plugin | Bundled with the plugin | Installed with it |
+| Inside a plugin (Agent Plugins 1.0) | `mcp.json` at the plugin root, requires `$schema` | Portable |
+| Inside a plugin (Copilot/Claude format) | `.mcp.json` at the plugin root | Client-specific |
 | `.vscode/mcp.json` | Editor-managed | **Deprecated** Local format |
+
+Three similarly named files, three different jobs:
+
+- **Workspace `.mcp.json`** — `{"mcpServers": {...}}`, no `$schema`. This is the Copilot convention.
+- **Plugin `mcp.json`** — `$schema` **plus** `mcpServers`, no other top-level keys. Required by Agent Plugins 1.0; clients must not fetch the schema at load time.
+- **Plugin `.mcp.json`** — what the Copilot and Claude plugin formats expect instead.
 
 `.vscode/mcp.json` is the old default and still appears in most tutorials. The native Copilot runtime does not read it directly; eligible entries can be forwarded, but new configurations belong in `.mcp.json` or the Copilot user file. Existing `.mcp.json` files keep working even when the guided-setup setting is off.
 
-## Portable format
+## Protocol state
+
+The current revision is **`2026-07-28`**, and it made MCP stateless: protocol-level sessions and the `Mcp-Session-Id` header are gone, and `tools/list` no longer varies per connection.
+
+Practical effect: a server can run behind a load balancer with several replicas and no sticky sessions. If your server needs cross-call state, mint an explicit handle and pass it as a normal tool argument.
+
+## Workspace format
 
 ```json
 {
@@ -29,6 +42,8 @@ Model Context Protocol connects the agent to external tools and data: databases,
   }
 }
 ```
+
+No `$schema` here: `mcpServers` is the only top-level key.
 
 Two transports:
 

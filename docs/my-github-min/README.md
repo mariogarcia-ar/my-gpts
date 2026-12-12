@@ -6,7 +6,9 @@ Three files. Everything else is optional and only when something actually breaks
 
 ## 1. One instruction file
 
-Create `.github/copilot-instructions.md`. Plain Markdown, no frontmatter, 5–15 rules.
+Create **`AGENTS.md`** at the repository root. Plain Markdown, no frontmatter, 5–15 rules.
+
+Copilot reads `AGENTS.md` too, so you get one file that also works in Codex, Cursor, Zed, and a dozen other agents. Use `.github/copilot-instructions.md` only if you want the Copilot-native filename — not both, they drift.
 
 Rules that work:
 
@@ -58,6 +60,11 @@ If the only difference is wording, you do not need an agent: put it in the skill
 | Repeat the same rules in instructions and agent | They drift and contradict |
 | Paste a style guide into instructions | Costs context on every single request |
 | Rely on `handoffs` | Local harness only |
+| Expect an agent or hook to travel in a plugin | Only skills and MCP servers are portable; agents live under a client-specific folder |
+
+## If you ever share this
+
+Package the skill, not the setup. A plugin is `plugin.json` + `skills/` + `mcp.json`; that format loads in any compatible client. Agents and hooks need a client-specific namespace, so they stay local.
 
 ## Templates
 

@@ -2,6 +2,8 @@
 
 A skill is a folder with a `SKILL.md` plus optional scripts, templates, and references. It packages a **workflow**, where instructions package **conventions**. Skills follow the open [agentskills.io](https://agentskills.io) standard, so they also work in Copilot CLI and the Copilot app.
 
+That standard is now governed under the Linux Foundation's Agentic AI Foundation and implemented by 40+ clients, so the format — not the folder — is what you should learn. `.github/skills/` is only where the Copilot harness looks for it.
+
 ## Skill vs instructions
 
 | | Skill | Instructions |
