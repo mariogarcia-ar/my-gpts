@@ -8,9 +8,9 @@ Cada GPT avanza por tres estados, lo que permite depurarlo de forma incremental:
 
 | Estado | Significado |
 |---|---|
-| `idea` | Concepto anotado, sin material completo |
-| `en-prueba` | Prompt funcional en uso, sujeto a cambios |
-| `es-genial` | Estable y curado: listo para reutilizar |
+| `borrador` | Concepto anotado, sin material completo |
+| `beta` | Prompt funcional en uso, sujeto a cambios |
+| `estable` | Curado y validado: listo para reutilizar |
 
 ## Estructura
 
