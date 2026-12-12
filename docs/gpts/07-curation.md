@@ -40,6 +40,8 @@ gpts/<name>/
 
 `instructions.md` must be copy-pasteable as is: if it has been reformatted or annotated, it stops working as a source.
 
+> **Target layout (2026).** The product these files were designed for no longer exists. The same content now ships as a skill: `SKILL.md` instead of `instructions.md`, `references/` instead of `knowledge/`, `evals/evals.json` instead of `tests.md`. See [../my-github-gpts/01-layout.md](../my-github-gpts/01-layout.md). Keep the existing folders if the GPT has not been migrated yet.
+
 ## Versioning
 
 Keep a minimal history in the GPT's README:
