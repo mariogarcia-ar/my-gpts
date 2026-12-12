@@ -16,6 +16,7 @@ The directory at gptstore.ai organizes GPTs by *task* (Research, Finance, Tech S
 | Automotive | 102 | [Car Assistant (Car expert, Mechanic…](https://gptstore.ai/gpts/rFFfDZ8qjd-car-selection-assistant-car-expert-car-advisor) (1,573 ratings) | [automotive/](./automotive/README.md) |
 | Restaurants | 218 | [Recipes Generator, Cooking, Nutrition…](https://gptstore.ai/gpts/8MX5Sit4tF-mimic-from-picture-to-plate-snap-cook-savor) (2,859 ratings) | [restaurants/](./restaurants/README.md) |
 | SMEs & small business | 178 | [Business Plan & Startup Guru](https://gptstore.ai/gpts/gUoKJ_oOJT-cooking-recipes) (6,764 ratings) | [smes/](./smes/README.md) |
+| Logistics | 255 | [Logistics Buddy](https://gptstore.ai/gpts/P47i8p0vpU-logistics-buddy) (480 ratings) | [logistics/](./logistics/README.md) |
 
 ## How to read these pages
 
