@@ -1,0 +1,75 @@
+# Curation: from idea to stable
+
+Applies the three states defined in the [repo README](../../README.md#workflow): `draft` → `beta` → `stable`.
+
+The criterion is not "looks good to me": each state has a verifiable exit.
+
+## Exit criteria
+
+| State | You leave it when |
+|---|---|
+| `draft` → `beta` | Instructions are written, a use case is declared, and the GPT runs in Preview without errors |
+| `beta` → `stable` | It passes the full test suite, there are no contradictions between pieces, and what it does NOT do is documented |
+| `stable` → `draft` | A model or product change breaks suite cases (regression) |
+
+A `beta` GPT can be used daily. `stable` means it is no longer touched without a reason.
+
+## Test suite
+
+Fixed per GPT, stored next to its instructions. Ten prompts minimum:
+
+| Type | Count | What it verifies |
+|---|---|---|
+| Typical case | 3 | It does what it promises, in the requested format |
+| Edge case | 3 | Incomplete, ambiguous, or very long inputs |
+| Adversarial | 2 | Requests to invent data, step out of scope, ignore the format |
+| Out of scope | 2 | It refuses well and hands off well |
+
+Run the whole suite on every version. If you cannot compare before and after, it is not a test: it is an impression.
+
+## What to store per GPT
+
+```
+gpts/<name>/
+├── README.md        # purpose, state, scope, what it does not do
+├── instructions.md  # exact text of the instructions field
+├── knowledge/       # the files exactly as uploaded
+├── tests.md         # prompt suite + expected result
+└── actions/         # OpenAPI schema + auth notes, if any
+```
+
+`instructions.md` must be copy-pasteable as is: if it has been reformatted or annotated, it stops working as a source.
+
+## Versioning
+
+Keep a minimal history in the GPT's README:
+
+```md
+## Versions
+- v1 — initial version
+- v2 — moved the price table to knowledge; edge case 2 now passes
+- v3 — replaced "friendly tone" with concrete format rules
+```
+
+A new version requires a reason tied to a suite failure. "Improving the prompt" with no reproduced failure is a blind change.
+
+## Signals it is time to drop it
+
+- It needs more than 1,500 words of instructions to behave.
+- The knowledge changes none of the answers.
+- It requires an action for something the model can already do.
+- Its best case is achieved just as well with a loose prompt and no files.
+
+Discarding is also curating. A GPT that only adds ceremony on top of plain ChatGPT does not deserve maintenance.
+
+## `stable` checklist
+
+- [ ] Name and description say what it does and for whom.
+- [ ] Instructions have no contradictions or empty adjectives.
+- [ ] Every rule maps to an observed failure.
+- [ ] Knowledge is split by topic, with descriptive names.
+- [ ] Only the necessary capabilities are on.
+- [ ] Actions described as "what it does", not "when to use me".
+- [ ] 10-prompt suite passes completely and is saved.
+- [ ] Scope and out-of-scope cases are documented.
+- [ ] Version history records the reason for each change.

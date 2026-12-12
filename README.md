@@ -1,36 +1,43 @@
 # my-gpts
 
-Colección curada de GPTs para distintos escenarios, con su material e instrucciones versionados para no tener que reescribirlos cada vez.
+A curated collection of GPTs for different scenarios, with their material and instructions versioned so they never have to be rewritten from scratch.
 
-## Flujo de trabajo
+## Workflow
 
-Cada GPT avanza por tres estados, lo que permite depurarlo de forma incremental:
+Each GPT moves through three states, which keeps refactoring incremental:
 
-| Estado | Significado |
+| State | Meaning |
 |---|---|
-| `borrador` | Concepto anotado, sin material completo |
-| `beta` | Prompt funcional en uso, sujeto a cambios |
-| `estable` | Curado y validado: listo para reutilizar |
+| `draft` | Concept noted down, material incomplete |
+| `beta` | Working prompt in use, still changing |
+| `stable` | Curated and validated: ready to reuse |
 
-## Estructura
+## Structure
 
 ```
 gpts/
-└── <nombre-del-gpt>/
-    ├── README.md      # Qué hace, estado, notas de depuración
-    └── ...            # Prompt, material de referencia, código
+└── <gpt-name>/
+    ├── README.md      # What it does, state, debugging notes
+    ├── instructions.md
+    ├── knowledge/
+    └── tests.md
+docs/gpts/             # Build and curation guide
 ```
 
-## Origen del material
+## Where the material comes from
 
-No siempre se dispondrá del material original completo: algunos GPTs serán clones o reconstrucciones, recopilando código e instrucciones de distintas fuentes hasta lograr una versión que funcione.
+The original material will not always be available: some GPTs will be clones or reconstructions, gathering code and instructions from different sources until a working version exists.
 
-### Fuentes
+### Sources
 
-- [gptstore.ai](https://gptstore.ai/es/gpts) — GPTs más usados.
-- [B3o/GPTS-Prompt-Collection](https://github.com/B3o/GPTS-Prompt-Collection) — colección extensa de system prompts extraídos de GPTs públicos.
-- [tjadamlee/GPTs-prompts](https://github.com/tjadamlee/GPTs-prompts) — instrucciones de GPTs conocidos (programación, SEO, redacción, análisis).
-- [f/prompts.chat](https://github.com/f/prompts.chat) — repositorio abierto de prompts y roles estructurados.
-- Directorio oficial de complementos (`chatgpt.com/plugins`) — GPTs migrados al nuevo formato.
+- [gptstore.ai](https://gptstore.ai/es/gpts) — most-used GPTs.
+- [B3o/GPTS-Prompt-Collection](https://github.com/B3o/GPTS-Prompt-Collection) — extensive collection of system prompts extracted from public GPTs.
+- [tjadamlee/GPTs-prompts](https://github.com/tjadamlee/GPTs-prompts) — instructions from well-known GPTs (coding, SEO, writing, analysis).
+- [f/prompts.chat](https://github.com/f/prompts.chat) — open repository of prompts and structured roles.
+- Official plugin directory (`chatgpt.com/plugins`) — GPTs migrated to the new format.
 
-> La GPT Store original fue cerrada por OpenAI y reemplazada por el Directorio de complementos; los repositorios comunitarios son la vía para recuperar instrucciones antiguas.
+> Custom GPTs retire on December 11, 2026; their replacement is *plugins* (skills + apps). The GPT Store no longer accepts new publications. Community repositories remain the way to recover old instructions.
+
+## Documentation
+
+The build guide lives in [docs/gpts/](./docs/gpts/README.md): anatomy, instructions, knowledge, capabilities, actions, lifecycle, and curation criteria.
